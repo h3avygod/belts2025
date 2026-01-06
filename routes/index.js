@@ -6,17 +6,29 @@ router.get('/', function(req, res, next) {
   res.render('index', { title: 'Express' });
 });
 
-/* Страница dior*/
+/* Страница Dior */
 router.get('/dior', function(req, res, next) {
-    res.send("<h1>Страница ремня Dior</h1>")
+    res.render('belt', {
+        title: "Belt Dior",
+        picture: "images/dior.jpg",
+        desc: "Ремень Dior считается элегантным премиальным аксессуаром который дополняет образ подчёркивает утончённый вкус высокий модный статус качество и современный дизайн."
+    });
 });
-/* Страница gucci */
+/* Страница Gucci */
 router.get('/gucci', function(req, res, next) {
-    res.send("<h1>Страница ремня Gucci</h1>")
+    res.render('belt', {
+        title: "Belt Gucci",
+        picture: "images/gucci.jpg",
+        desc: "Ремень Gucci является модным статусным аксессуаром который подчёркивает стиль уверенность престиж высокое качество кожи и узнаваемый современный дизайн."
+    });
+});
+/* Страница Hermes */
+router.get('/hermes', function(req, res, next) {
+    res.render('belt', {
+        title: "Belt Hermes",
+        picture: "images/hermes.jpg",
+        desc: "Ремень Hermes воплощает настоящую французскую роскошь благодаря премиальной коже аккуратной ручной работе долговечности минимализму элегантности и безупречному стилю."
+    });
 });
 
-/* Страница hermes */
-router.get('/hermes', function(req, res, next) {
-    res.send("<h1>Страница ремня Hermes</h1>")
-});
 module.exports = router;
