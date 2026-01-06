@@ -5,9 +5,10 @@ var cookieParser = require('cookie-parser');
 var logger = require('morgan');
 var mongoose = require('mongoose')
 mongoose.connect('mongodb://localhost/belts2025')
+
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
-
+var indexBelts = require('./routes/belts');
 var app = express();
 
 // view engine setup
@@ -23,7 +24,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
-
+app.use('/belts', indexBelts);
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
   next(createError(404));
